@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Kingdom | Explore Wildlife</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f9f1;
+  color: #203b2b;
+}
+
+header {
+  background: #14532d;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+nav {
+  background: #166534;
+  padding: 15px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  color: white;
+  background:
+  linear-gradient(#0005, #0007),
+  url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1400");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.search {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.search input {
+  width: 90%;
+  max-width: 500px;
+  padding: 14px;
+  border: 2px solid #15803d;
+  border-radius: 25px;
+  font-size: 16px;
+}
+
+h2.section-title {
+  text-align: center;
+  margin: 30px 10px;
+  color: #166534;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.category {
+  background: #dcfce7;
+  padding: 22px 10px;
+  text-align: center;
+  border-radius: 15px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.animals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 16px;
+}
+
+.card-content h3 {
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  line-height: 1.5;
+}
+
+button {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  margin-top: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.about {
+  background: #dcfce7;
+  padding: 35px 20px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+footer {
+  background: #14532d;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+@media(max-width:500px) {
+  header h1 {font-size: 27px;}
+  .hero h2 {font-size: 29px;}
+  nav a {margin: 5px; font-size: 13px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🐾 ANIMAL KINGDOM</h1>
+  <p>Discover The Wonderful World Of Animals</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#animals">Animals</a>
+  <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+  <h2>Welcome To Animal Kingdom!</h2>
+  <p>Explore Wildlife, Discover Nature, Learn Amazing Facts.</p>
+</section>
+
+<div class="search">
+  <input type="text" id="searchInput"
+  placeholder="🔍 Search an animal..."
+  oninput="searchAnimals()">
+</div>
+
+<h2 class="section-title" id="categories">
+  Explore Categories
+</h2>
+
+<div class="categories">
+  <div class="category">🦁 Wild Animals</div>
+  <div class="category">🐦 Birds</div>
+  <div class="category">🐠 Sea Animals</div>
+  <div class="category">🐍 Reptiles</div>
+  <div class="category">🦋 Insects</div>
+  <div class="category">🐼 Endangered Animals</div>
+</div>
+
+<h2 class="section-title" id="animals">
+  Amazing Animals
+</h2>
+
+<div class="animals" id="animalList">
+
+  <div class="card" data-name="lion">
+    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600" alt="Lion">
+    <div class="card-content">
+      <h3>Lion 🦁</h3>
+      <p>Lions are social wild cats that live in groups called prides.</p>
+      <button onclick="showFact('Lions communicate using roars that can travel several kilometres.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="elephant">
+    <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600" alt="Elephant">
+    <div class="card-content">
+      <h3>Elephant 🐘</h3>
+      <p>Elephants are the largest living land animals.</p>
+      <button onclick="showFact('Elephants use their trunks for breathing, smelling and picking things up.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="tiger">
+    <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600" alt="Tiger">
+    <div class="card-content">
+      <h3>Tiger 🐅</h3>
+      <p>Tigers are powerful wild cats with unique stripes.</p>
+      <button onclick="showFact('Every tiger has a unique stripe pattern.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="panda">
+    <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600" alt="Panda">
+    <div class="card-content">
+      <h3>Panda 🐼</h3>
+      <p>Giant pandas mainly eat bamboo.</p>
+      <button onclick="showFact('Giant pandas spend many hours eating bamboo every day.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="giraffe">
+    <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=600" alt="Giraffe">
+    <div class="card-content">
+      <h3>Giraffe 🦒</h3>
+      <p>Giraffes are the tallest land animals.</p>
+      <button onclick="showFact('A giraffe has a very long tongue that helps it reach leaves.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="dolphin">
+    <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=600" alt="Dolphin">
+    <div class="card-content">
+      <h3>Dolphin 🐬</h3>
+      <p>Dolphins are intelligent marine mammals.</p>
+      <button onclick="showFact('Dolphins use sounds and whistles to communicate.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="eagle">
+    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600" alt="Eagle">
+    <div class="card-content">
+      <h3>Eagle 🦅</h3>
+      <p>Eagles are impressive birds of prey.</p>
+      <button onclick="showFact('Eagles have excellent eyesight for spotting prey.')">Amazing Fact</button>
+    </div>
+  </div>
+
+  <div class="card" data-name="fox">
+    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600" alt="Fox">
+    <div class="card-content">
+      <h3>Fox 🦊</h3>
+      <p>Foxes are clever mammals found in many habitats.</p>
+      <button onclick="showFact('Foxes use their tails for balance and warmth.')">Amazing Fact</button>
+    </div>
+  </div>
+
+</div>
+
+<section class="about" id="about">
+  <h2>About Animal Kingdom</h2>
+  <p>
+    Animal Kingdom is a website dedicated to exploring
+    the fascinating world of wildlife.
+    Learn about animals, their habitats,
+    behaviours and amazing abilities.
+  </p>
+  <h3>🌍 Protect Wildlife, Protect Our Planet!</h3>
+</section>
+
+<footer>
+  <p>© 2026 Animal Kingdom</p>
+  <p>Explore • Learn • Protect 🐾</p>
+</footer>
+
+<script>
+function searchAnimals() {
+  let input = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(function(card) {
+    let name = card.dataset.name;
+
+    card.style.display =
+      name.includes(input) ? "block" : "none";
+  });
+}
+
+function showFact(fact) {
+  alert("🐾 Amazing Animal Fact!\n\n" + fact);
+}
+</script>
+
+</body>
+</html>
