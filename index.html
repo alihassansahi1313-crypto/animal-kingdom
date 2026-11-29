@@ -4,327 +4,408 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animal Kingdom | Explore Wildlife</title>
-
+<title>Animal Kingdom | World Encyclopedia</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f3f9f1;
-  color: #203b2b;
-}
-
-header {
-  background: #14532d;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
-
-header h1 {
-  font-size: 35px;
-  margin-bottom: 10px;
-}
-
-nav {
-  background: #166534;
-  padding: 15px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-  font-weight: bold;
-}
-
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  color: white;
-  background:
-  linear-gradient(#0005, #0007),
-  url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1400");
-  background-size: cover;
-  background-position: center;
-}
-
-.hero h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
-}
-
-.hero p {
-  font-size: 18px;
-}
-
-.search {
-  text-align: center;
-  padding: 25px 15px;
-}
-
-.search input {
-  width: 90%;
-  max-width: 500px;
-  padding: 14px;
-  border: 2px solid #15803d;
-  border-radius: 25px;
-  font-size: 16px;
-}
-
-h2.section-title {
-  text-align: center;
-  margin: 30px 10px;
-  color: #166534;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 15px;
-  padding: 15px;
-}
-
-.category {
-  background: #dcfce7;
-  padding: 22px 10px;
-  text-align: center;
-  border-radius: 15px;
-  font-size: 19px;
-  font-weight: bold;
-}
-
-.animals {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  padding: 20px;
-}
-
-.card {
-  background: white;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #0002;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-.card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-.card-content {
-  padding: 16px;
-}
-
-.card-content h3 {
-  color: #15803d;
-  margin-bottom: 10px;
-}
-
-.card-content p {
-  line-height: 1.5;
-}
-
-button {
-  background: #15803d;
-  color: white;
-  border: none;
-  padding: 11px 16px;
-  margin-top: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.about {
-  background: #dcfce7;
-  padding: 35px 20px;
-  text-align: center;
-  line-height: 1.8;
-}
-
-footer {
-  background: #14532d;
-  color: white;
-  padding: 25px;
-  text-align: center;
-}
-
-@media(max-width:500px) {
-  header h1 {font-size: 27px;}
-  .hero h2 {font-size: 29px;}
-  nav a {margin: 5px; font-size: 13px;}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f8f4;color:#18372b}
+header{background:linear-gradient(120deg,#064e3b,#16a36b);color:white;padding:28px 15px;text-align:center}
+header h1{font-size:32px;margin:5px}
+header p{margin:8px}
+nav{background:#083e30;padding:12px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:11px 16px;background:#16865b;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#075c40}
+nav button{background:#fff;color:#075c40}
+.container{max-width:1100px;margin:auto;padding:18px}
+.search{width:100%;padding:15px;border:2px solid #b7d9c6;border-radius:12px;font-size:17px;margin:10px 0 20px}
+h2{color:#08764d}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.cat{background:white;border:1px solid #d5e9dc;border-radius:13px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:bold}
+.cat:hover{background:#d9f5e5}
+.cat span{display:block;font-size:30px;margin-bottom:8px}
+.animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:18px}
+.animal{background:white;border-radius:14px;padding:16px;box-shadow:0 3px 12px #0001;cursor:pointer;border:1px solid #e0eee5}
+.animal:hover{transform:translateY(-3px)}
+.animal .emoji{font-size:48px}
+.animal h3{margin:8px 0;color:#08764d}
+.animal small{color:#64776c}
+#details{background:white;padding:22px;border-radius:15px;margin-top:20px;box-shadow:0 3px 15px #0001}
+#details h2{font-size:27px}
+.info{background:#eff8f2;padding:13px;border-radius:10px;margin:10px 0}
+.info h3{margin:0 0 7px;color:#08764d}
+.hidden{display:none}
+footer{background:#083e30;color:white;text-align:center;padding:25px;margin-top:30px}
+.back{background:#e7a52b;color:#172c20;margin-bottom:12px}
+.badge{display:inline-block;background:#e1f5e8;padding:7px 12px;border-radius:20px;margin:4px}
+@media(max-width:500px){header h1{font-size:25px}.container{padding:12px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🐾 ANIMAL KINGDOM</h1>
-  <p>Discover The Wonderful World Of Animals</p>
+<h1>🌍 ANIMAL KINGDOM</h1>
+<p>Discover the Wonderful World of Animals</p>
+<p>جانوروں کی دنیا دریافت کریں</p>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#categories">Categories</a>
-  <a href="#animals">Animals</a>
-  <a href="#about">About</a>
+<button onclick="home()">🏠 Home</button>
+<button onclick="showAll()">🐾 All Animals</button>
+<button onclick="filter('Mammals')">Mammals</button>
+<button onclick="filter('Birds')">Birds</button>
+<button onclick="filter('Reptiles')">Reptiles</button>
+<button onclick="filter('Fish')">Fish</button>
+<button onclick="filter('Insects')">Insects</button>
+<button onclick="setLanguage()">🌐 اردو / English</button>
 </nav>
 
-<section class="hero" id="home">
-  <h2>Welcome To Animal Kingdom!</h2>
-  <p>Explore Wildlife, Discover Nature, Learn Amazing Facts.</p>
-</section>
+<main class="container" id="homePage">
 
-<div class="search">
-  <input type="text" id="searchInput"
-  placeholder="🔍 Search an animal..."
-  oninput="searchAnimals()">
-</div>
+<h2 id="welcome">Explore the Animal Kingdom</h2>
+<p id="intro">Search for any animal or choose a category to explore.</p>
 
-<h2 class="section-title" id="categories">
-  Explore Categories
-</h2>
+<input class="search" id="search"
+placeholder="🔍 Search animals... / جانور تلاش کریں"
+oninput="searchAnimals()">
+
+<h2 id="categoryHeading">Animal Categories</h2>
 
 <div class="categories">
-  <div class="category">🦁 Wild Animals</div>
-  <div class="category">🐦 Birds</div>
-  <div class="category">🐠 Sea Animals</div>
-  <div class="category">🐍 Reptiles</div>
-  <div class="category">🦋 Insects</div>
-  <div class="category">🐼 Endangered Animals</div>
+<div class="cat" onclick="filter('Mammals')"><span>🦁</span>Mammals</div>
+<div class="cat" onclick="filter('Birds')"><span>🦅</span>Birds</div>
+<div class="cat" onclick="filter('Reptiles')"><span>🐍</span>Reptiles</div>
+<div class="cat" onclick="filter('Amphibians')"><span>🐸</span>Amphibians</div>
+<div class="cat" onclick="filter('Fish')"><span>🐠</span>Fish</div>
+<div class="cat" onclick="filter('Insects')"><span>🦋</span>Insects</div>
+<div class="cat" onclick="filter('Marine Animals')"><span>🐬</span>Marine Animals</div>
 </div>
 
-<h2 class="section-title" id="animals">
-  Amazing Animals
-</h2>
+<h2 id="animalHeading">Discover Animals</h2>
+<div class="animals" id="animalList"></div>
 
-<div class="animals" id="animalList">
+</main>
 
-  <div class="card" data-name="lion">
-    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=600" alt="Lion">
-    <div class="card-content">
-      <h3>Lion 🦁</h3>
-      <p>Lions are social wild cats that live in groups called prides.</p>
-      <button onclick="showFact('Lions communicate using roars that can travel several kilometres.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="elephant">
-    <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=600" alt="Elephant">
-    <div class="card-content">
-      <h3>Elephant 🐘</h3>
-      <p>Elephants are the largest living land animals.</p>
-      <button onclick="showFact('Elephants use their trunks for breathing, smelling and picking things up.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="tiger">
-    <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600" alt="Tiger">
-    <div class="card-content">
-      <h3>Tiger 🐅</h3>
-      <p>Tigers are powerful wild cats with unique stripes.</p>
-      <button onclick="showFact('Every tiger has a unique stripe pattern.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="panda">
-    <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=600" alt="Panda">
-    <div class="card-content">
-      <h3>Panda 🐼</h3>
-      <p>Giant pandas mainly eat bamboo.</p>
-      <button onclick="showFact('Giant pandas spend many hours eating bamboo every day.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="giraffe">
-    <img src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=600" alt="Giraffe">
-    <div class="card-content">
-      <h3>Giraffe 🦒</h3>
-      <p>Giraffes are the tallest land animals.</p>
-      <button onclick="showFact('A giraffe has a very long tongue that helps it reach leaves.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="dolphin">
-    <img src="https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=600" alt="Dolphin">
-    <div class="card-content">
-      <h3>Dolphin 🐬</h3>
-      <p>Dolphins are intelligent marine mammals.</p>
-      <button onclick="showFact('Dolphins use sounds and whistles to communicate.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="eagle">
-    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600" alt="Eagle">
-    <div class="card-content">
-      <h3>Eagle 🦅</h3>
-      <p>Eagles are impressive birds of prey.</p>
-      <button onclick="showFact('Eagles have excellent eyesight for spotting prey.')">Amazing Fact</button>
-    </div>
-  </div>
-
-  <div class="card" data-name="fox">
-    <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=600" alt="Fox">
-    <div class="card-content">
-      <h3>Fox 🦊</h3>
-      <p>Foxes are clever mammals found in many habitats.</p>
-      <button onclick="showFact('Foxes use their tails for balance and warmth.')">Amazing Fact</button>
-    </div>
-  </div>
-
-</div>
-
-<section class="about" id="about">
-  <h2>About Animal Kingdom</h2>
-  <p>
-    Animal Kingdom is a website dedicated to exploring
-    the fascinating world of wildlife.
-    Learn about animals, their habitats,
-    behaviours and amazing abilities.
-  </p>
-  <h3>🌍 Protect Wildlife, Protect Our Planet!</h3>
+<section class="container hidden" id="details">
+<button class="back" onclick="home()">← Back to Animals</button>
+<div id="profile"></div>
 </section>
 
 <footer>
-  <p>© 2026 Animal Kingdom</p>
-  <p>Explore • Learn • Protect 🐾</p>
+<h2 style="color:white">🌍 ANIMAL KINGDOM</h2>
+<p>Explore • Learn • Discover • Protect</p>
+<p>Educational Animal Encyclopedia</p>
+<p>Made for animal lovers ❤️</p>
 </footer>
 
 <script>
-function searchAnimals() {
-  let input = document.getElementById("searchInput")
-    .value.toLowerCase();
+const animals = [
+{
+name:"Lion",emoji:"🦁",category:"Mammals",
+scientific:"Panthera leo",home:"African grasslands and savannas",
+diet:"Carnivore - mainly large mammals",
+life:"Usually around 10–15 years in the wild",
+size:"Large cat; males are generally larger than females",
+living:"Lions live in social groups called prides. They rest for many hours and are most active during cooler periods.",
+behaviour:"Social animals. Members cooperate in territory defence and caring for young.",
+birth:"Lionesses give birth to cubs after roughly 110 days of pregnancy.",
+status:"Vulnerable",
+facts:"A lion's roar can be heard from several kilometres away."
+},
+{
+name:"Tiger",emoji:"🐅",category:"Mammals",
+scientific:"Panthera tigris",home:"Forests, grasslands and wetlands of Asia",
+diet:"Carnivore - deer and other animals",
+life:"Around 10–15 years in the wild",
+size:"The largest living cat species",
+living:"Tigers usually live alone and maintain territories. They rest in shaded areas and are strong swimmers.",
+behaviour:"Mostly solitary, with excellent senses and camouflage.",
+birth:"Cubs are born after about 100 days and stay with their mother while growing.",
+status:"Endangered",
+facts:"Every tiger has a unique stripe pattern."
+},
+{
+name:"Elephant",emoji:"🐘",category:"Mammals",
+scientific:"Elephantidae",home:"African savannas and Asian forests",
+diet:"Herbivore - grasses, leaves, bark and fruit",
+life:"Often 50–70 years",
+size:"The largest living land animals",
+living:"Elephants live in family groups, travel to find food and water, and use their trunks to collect food and communicate.",
+behaviour:"Intelligent and social; they communicate through sounds and body movements.",
+birth:"Pregnancy lasts about 22 months, one of the longest among land mammals.",
+status:"African forest and savanna elephants are threatened; Asian elephants are Endangered.",
+facts:"An elephant's trunk contains thousands of muscles."
+},
+{
+name:"Giraffe",emoji:"🦒",category:"Mammals",
+scientific:"Giraffa camelopardalis",home:"African savannas and open woodlands",
+diet:"Herbivore - mostly leaves",
+life:"Around 20–25 years",
+size:"The tallest living land animal",
+living:"Giraffes browse on trees, especially acacia trees. They often move in loose groups.",
+behaviour:"Generally peaceful and alert, using their height to spot distant threats.",
+birth:"A calf is born after about 15 months of pregnancy.",
+status:"Vulnerable",
+facts:"A giraffe has the same number of neck vertebrae as a human."
+},
+{
+name:"Panda",emoji:"🐼",category:"Mammals",
+scientific:"Ailuropoda melanoleuca",home:"Mountain forests of China",
+diet:"Mostly bamboo",
+life:"Around 15–20 years in the wild",
+size:"Large bear with distinctive black and white fur",
+living:"Pandas spend much of the day feeding on bamboo and generally live alone.",
+behaviour:"Usually solitary and spend a lot of time eating.",
+birth:"A mother usually gives birth to one or two cubs.",
+status:"Vulnerable",
+facts:"Pandas have a special wrist bone that helps them hold bamboo."
+},
+{
+name:"Wolf",emoji:"🐺",category:"Mammals",
+scientific:"Canis lupus",home:"Forests, tundra, mountains and grasslands",
+diet:"Carnivore - deer and other prey",
+life:"Around 6–8 years in the wild, sometimes longer",
+size:"A large wild member of the dog family",
+living:"Wolves often live in family groups called packs and cooperate in finding food.",
+behaviour:"Communicate through howling, scent and body language.",
+birth:"Pups are born in dens after about 63 days of pregnancy.",
+status:"Least Concern globally, although some populations are threatened.",
+facts:"Wolves use howling to communicate over long distances."
+},
+{
+name:"Eagle",emoji:"🦅",category:"Birds",
+scientific:"Aquila and other eagle genera",home:"Mountains, forests and open country",
+diet:"Carnivore - fish, birds and small mammals",
+life:"Varies by species; some live for several decades",
+size:"Large bird of prey",
+living:"Eagles build nests, often high in trees or on cliffs, and use powerful eyesight to locate food.",
+behaviour:"Many species are territorial and soar on rising air currents.",
+birth:"They lay eggs in nests; both parents may help raise chicks.",
+status:"Varies by species",
+facts:"Eagles have excellent long-distance vision."
+},
+{
+name:"Parrot",emoji:"🦜",category:"Birds",
+scientific:"Psittaciformes",home:"Tropical forests and woodlands",
+diet:"Seeds, nuts, fruit and flowers",
+life:"Varies greatly by species",
+size:"Small to large birds with strong curved beaks",
+living:"Many parrots live in flocks and use their strong beaks to open food.",
+behaviour:"Intelligent, social and often vocal.",
+birth:"They lay eggs in tree cavities or other nesting spaces.",
+status:"Varies by species; many are threatened",
+facts:"Some parrots can imitate sounds and human speech."
+},
+{
+name:"Penguin",emoji:"🐧",category:"Birds",
+scientific:"Spheniscidae",home:"Southern Hemisphere, especially Antarctica",
+diet:"Fish, krill and squid",
+life:"Often 10–20 years, depending on species",
+size:"Flightless aquatic bird",
+living:"Penguins spend much of their time in the ocean and come ashore to breed and rest.",
+behaviour:"Many species form colonies and communicate with calls.",
+birth:"They lay eggs; parents share incubation duties in many species.",
+status:"Varies by species",
+facts:"Penguins use their wings like flippers for swimming."
+},
+{
+name:"Owl",emoji:"🦉",category:"Birds",
+scientific:"Strigiformes",home:"Forests, grasslands and other habitats worldwide",
+diet:"Mostly small mammals, insects and birds",
+life:"Varies by species",
+size:"Bird of prey with forward-facing eyes",
+living:"Many owls are active at night and rest in sheltered places during the day.",
+behaviour:"Many species have excellent hearing and quiet flight.",
+birth:"They lay eggs in nests or sheltered cavities.",
+status:"Varies by species",
+facts:"Many owls can turn their heads very far in either direction."
+},
+{
+name:"Crocodile",emoji:"🐊",category:"Reptiles",
+scientific:"Crocodylidae",home:"Rivers, lakes and wetlands in tropical regions",
+diet:"Carnivore - fish, birds and mammals",
+life:"Often several decades",
+size:"Large aquatic reptile",
+living:"Crocodiles spend time in water and on riverbanks. They regulate body temperature using their surroundings.",
+behaviour:"They are generally solitary and territorial.",
+birth:"They lay eggs in nests on land; mothers of many species guard them.",
+status:"Varies by species",
+facts:"Crocodiles have powerful jaws and strong tails."
+},
+{
+name:"Turtle",emoji:"🐢",category:"Reptiles",
+scientific:"Testudines",home:"Oceans, rivers, lakes and land",
+diet:"Varies by species; plants, insects and other animals",
+life:"Many species live for decades",
+size:"A reptile with a protective shell",
+living:"Turtles use their habitats for feeding, resting and nesting. Sea turtles migrate long distances.",
+behaviour:"Most are quiet animals, and habits vary widely by species.",
+birth:"All turtles lay eggs on land.",
+status:"Many turtle species are threatened",
+facts:"A turtle's shell is part of its skeleton."
+},
+{
+name:"Frog",emoji:"🐸",category:"Amphibians",
+scientific:"Anura",home:"Wetlands, ponds, forests and grasslands",
+diet:"Mostly insects and other small animals",
+life:"Varies by species",
+size:"Small to medium amphibians",
+living:"Many frogs live near water or in damp places because their skin needs moisture.",
+behaviour:"Many communicate through calls, especially during breeding season.",
+birth:"Most lay eggs in water. Tadpoles usually change into adult frogs.",
+status:"Many species are threatened",
+facts:"Frogs absorb water through their skin."
+},
+{
+name:"Shark",emoji:"🦈",category:"Fish",
+scientific:"Selachimorpha",home:"Oceans around the world",
+diet:"Varies by species - fish, squid and plankton",
+life:"Varies widely by species",
+size:"Ranges from small species to the huge whale shark",
+living:"Sharks swim through ocean habitats and occupy many different ecological roles.",
+behaviour:"Different species may live alone or gather in groups.",
+birth:"Depending on species, young develop in eggs or inside the mother.",
+status:"Many shark species are threatened",
+facts:"Sharks have skeletons made mainly of cartilage."
+},
+{
+name:"Dolphin",emoji:"🐬",category:"Marine Animals",
+scientific:"Delphinidae",home:"Oceans and some rivers",
+diet:"Fish and squid",
+life:"Often 20–50 years, depending on species",
+size:"Marine mammal",
+living:"Dolphins breathe air, surface regularly and often travel in groups called pods.",
+behaviour:"Highly social; use whistles and clicks to communicate and echolocation to find objects.",
+birth:"Mothers give birth to live calves and nurse them with milk.",
+status:"Varies by species",
+facts:"Dolphins are mammals, not fish."
+},
+{
+name:"Octopus",emoji:"🐙",category:"Marine Animals",
+scientific:"Octopoda",home:"Ocean floors, reefs and rocky habitats",
+diet:"Crabs, shellfish and other small marine animals",
+life:"Many species live only one or two years",
+size:"Varies greatly by species",
+living:"Octopuses often hide in dens and use camouflage to blend into their surroundings.",
+behaviour:"Intelligent invertebrates that can solve problems and use their arms to explore.",
+birth:"Females lay eggs and guard them until they hatch.",
+status:"Varies by species",
+facts:"An octopus has eight arms and three hearts."
+},
+{
+name:"Butterfly",emoji:"🦋",category:"Insects",
+scientific:"Lepidoptera",home:"Gardens, forests and meadows",
+diet:"Adults often drink nectar; caterpillars eat plants",
+life:"Varies from days to months as adults",
+size:"Six-legged insect with four wings",
+living:"Butterflies visit flowers and many species are active during the day.",
+behaviour:"Many species migrate or use colour patterns to avoid predators.",
+birth:"They develop through egg, caterpillar, pupa and adult stages.",
+status:"Varies by species",
+facts:"Butterflies taste using sensors on their feet."
+},
+{
+name:"Honey Bee",emoji:"🐝",category:"Insects",
+scientific:"Apis mellifera",home:"Gardens, farms and natural habitats",
+diet:"Nectar and pollen",
+life:"Workers often live weeks in active seasons; queens can live years",
+size:"Small social insect",
+living:"Honey bees live in colonies with a queen, workers and drones.",
+behaviour:"They communicate food locations using movement called the waggle dance.",
+birth:"The queen lays eggs in wax cells; young develop through several stages.",
+status:"Varies by species and population",
+facts:"Honey bees are important pollinators."
+}
+];
 
-  let cards = document.querySelectorAll(".card");
+let currentLanguage="en";
+let currentAnimals=animals;
 
-  cards.forEach(function(card) {
-    let name = card.dataset.name;
-
-    card.style.display =
-      name.includes(input) ? "block" : "none";
-  });
+function render(list){
+const box=document.getElementById("animalList");
+box.innerHTML="";
+if(list.length===0){
+box.innerHTML="<p>No animals found. Try another name.</p>";
+return;
+}
+list.forEach((a)=>{
+let card=document.createElement("div");
+card.className="animal";
+card.innerHTML=`<div class="emoji">${a.emoji}</div>
+<h3>${a.name}</h3>
+<small>${a.category} | ${a.scientific}</small><br><br>
+<button>Explore Animal →</button>`;
+card.onclick=()=>openAnimal(a);
+box.appendChild(card);
+});
 }
 
-function showFact(fact) {
-  alert("🐾 Amazing Animal Fact!\n\n" + fact);
+function openAnimal(a){
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("details").classList.remove("hidden");
+let urdu=currentLanguage==="ur";
+document.getElementById("profile").innerHTML=`
+<div style="font-size:75px">${a.emoji}</div>
+<h2>${a.name}</h2>
+<p><i>${a.scientific}</i></p>
+<span class="badge">${a.category}</span>
+<span class="badge">${a.status}</span>
+<div class="info"><h3>${urdu?"قدرتی رہائش":"🌎 Natural Habitat"}</h3>${a.home}</div>
+<div class="info"><h3>${urdu?"خوراک":"🍎 Food & Diet"}</h3>${a.diet}</div>
+<div class="info"><h3>${urdu?"زندگی کا انداز":"🏡 Living Style"}</h3>${a.living}</div>
+<div class="info"><h3>${urdu?"رویّہ اور عادات":"🧠 Behaviour & Habits"}</h3>${a.behaviour}</div>
+<div class="info"><h3>${urdu?"زندگی اور عمر":"⏳ Lifespan"}</h3>${a.life}</div>
+<div class="info"><h3>${urdu?"جسمانی خصوصیات":"📏 Size & Characteristics"}</h3>${a.size}</div>
+<div class="info"><h3>${urdu?"پیدائش اور زندگی کا چکر":"🐣 Birth & Life Cycle"}</h3>${a.birth}</div>
+<div class="info"><h3>${urdu?"تحفظ کی صورتحال":"🛡️ Conservation Status"}</h3>${a.status}</div>
+<div class="info"><h3>${urdu?"دلچسپ حقیقت":"⭐ Amazing Fact"}</h3>${a.facts}</div>
+`;
+window.scrollTo(0,0);
 }
+
+function home(){
+document.getElementById("details").classList.add("hidden");
+document.getElementById("homePage").classList.remove("hidden");
+render(currentAnimals);
+window.scrollTo(0,0);
+}
+
+function showAll(){
+currentAnimals=animals;
+document.getElementById("search").value="";
+document.getElementById("animalHeading").textContent="All Animals";
+home();
+}
+
+function filter(category){
+currentAnimals=animals.filter(a=>a.category===category);
+document.getElementById("search").value="";
+document.getElementById("animalHeading").textContent=category;
+home();
+}
+
+function searchAnimals(){
+let term=document.getElementById("search").value.toLowerCase().trim();
+currentAnimals=animals.filter(a=>
+a.name.toLowerCase().includes(term)||
+a.category.toLowerCase().includes(term)||
+a.scientific.toLowerCase().includes(term)||
+a.home.toLowerCase().includes(term)
+);
+render(currentAnimals);
+}
+
+function setLanguage(){
+currentLanguage=currentLanguage==="en"?"ur":"en";
+let urdu=currentLanguage==="ur";
+document.getElementById("welcome").textContent=urdu?"جانوروں کی دنیا دریافت کریں":"Explore the Animal Kingdom";
+document.getElementById("intro").textContent=urdu?"جانور کا نام تلاش کریں یا کوئی قسم منتخب کریں۔":"Search for any animal or choose a category to explore.";
+document.getElementById("categoryHeading").textContent=urdu?"جانوروں کی اقسام":"Animal Categories";
+document.getElementById("animalHeading").textContent=urdu?"جانور دریافت کریں":"Discover Animals";
+document.getElementById("search").placeholder=urdu?"جانور تلاش کریں...":"🔍 Search animals...";
+render(currentAnimals);
+}
+
+render(animals);
 </script>
-
 </body>
 </html>
+
